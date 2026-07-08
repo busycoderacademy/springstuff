@@ -1,0 +1,443 @@
+Agenda session :19-batch 1
+---------------------
+* express js (Spring REST) 
+* routes callback, middleware
+* Mongodb basics
+* MEAN stack hello world
+
+* React basics fundamentals, getting started
+
+
+how to get started?
+-------------------------
+https://reactjs.org/docs/create-a-new-react-app.html
+
+step 1: install it 
+
+step 2: walk over the dir stu
+and make notes what does what
+
+step 3: configre react code snippt
+https://marketplace.visualstudio.com/items?itemName=xabikos.ReactSnippets
+
+
+
+step 4: we have create some class component and funcation component
+
+What is the diff bw class and funcatioal component?
+
+How to make components:
+
+building block of react js ... an app is made up of compoent
+
+type of component:
+
+1. funcational component:
+	are stateless compoent as u are not able to matain some state of compoment
+	Now a day we can use a  concept ie called "hooks" React 16.8 version
+
+2. class component
+ stateful component...
+
+nothing but js file: 
+Hello.jsx
+
+how to create these components ?		  <div id="root"></div>
+
+react code snippet
+
+
+
+
+
+Example class component:
+--------------------------
+
+import React, { Component } from 'react';
+
+class Hello extends Component {
+    render() {
+        return (
+            
+              <>
+                  <h3>class component hello</h3>
+                  <h3>class component hello again</h3>
+              </>
+            
+        );
+    }
+}
+
+export default Hello;
+
+
+
+
+
+
+Example funcational  component:
+--------------------------
+u can do with with => also.....
+
+import React from 'react';
+
+// var Welcome= (props) =>{
+//     return (
+//         <div>
+//             <h2>Welcome</h2>
+//         </div>
+//     );
+// }
+
+function Welcome(props) {
+    return (
+        <div>
+            <h2>Welcome</h2>
+        </div>
+    );
+}
+
+export default Welcome;
+
+
+What is react fragment?
+--------------------------
+u can not retun multiple html tags u need to wrap it into a <div> or better use react framegment
+
+               <>
+                  <h3>class component hello</h3>
+                  <h3>class component hello again</h3>
+              </>
+
+
+    <React.Fragment>
+                  <h3>class component hello</h3>
+                  <h3>class component hello again</h3>
+    </React.Fragment>
+
+
+What is prop?
+--------------
+prop is a static values that can be passed from one component to another comp
+u can not change it
+
+how to use it?
+------------
+
+function App() {
+  return (
+    <div className="App">
+      <h2>hello to react js !!</h2>
+      <Welcome /> <br/>
+      <Welcome2 name="raj" city="delhi"/> <br/>
+      <Welcome2 name="geeta" city="banglore"/> <br/>
+      <Hello />
+    </div>
+  );
+}
+
+export default App;
+
+how to define it?
+-----------------
+
+
+function Welcome2(props) {
+    return (
+        <div>
+            <h1>hello to welcome 2 {props.name} and {props.city}</h1>
+        </div>
+    );
+}
+
+export default Welcome2;
+
+
+
+
+How to mantain states in react classes?
+------------------------------
+
+1. first define what state u wnat to change into ctr of class
+ this.state={
+            name: 'raja',
+            age:35
+        }
+
+2. if some onClick event happen i want to change the state
+changeStateFoo(){
+   
+   // console.log(this.state.age)
+    this.setState({name:'java dev', age: this.state.age+1})
+   }
+
+
+3. if u run it then u get to know that this.setState works in asyn way
+so if u want to log the latest value dont this
+
+if some onClick event happen i want to change the state
+changeStateFoo(){
+   
+   console.log(this.state.age)
+    this.setState({name:'java dev', age: this.state.age+1})
+    console.log(this.state.age)
+   }
+
+4. better register a callback, told him to log the value once setState 
+-------------------------------------------------------------------
+changeStateFoo(){
+   
+   console.log(this.state.age)
+    this.setState({name:'java dev', age: this.state.age+1}, funcation(){
+		 console.log(this.state.age)
+	)
+   
+   }
+
+u can refactor it:
+-----------------
+changeStateFoo(){
+   
+   console.log(this.state.age)
+    this.setState({name:'java dev', age: this.state.age+1}, ()=>console.log(this.state.age))
+	
+   }
+
+
+
+Final code:
+------------
+
+class First extends Component {
+    //in order to use the state we can user a property 
+    //that is called state and it is avalible on this
+   constructor(props){
+        super(props)
+        this.state={
+            name: 'raja',
+            age:35
+        }
+   }
+
+   changeStateFoo(){
+    //this.state.age=40;
+   // console.log(this.state.age)
+    this.setState({name:'java dev', age: this.state.age+1}, ()=>console.log(this.state.age)
+    )
+   
+   }
+   
+    render() {
+        return (
+            <div>
+                {this.state.name} ,{this.state.age} <br/>
+                <button onClick={()=> this.changeStateFoo()}>change it</button>
+            </div>
+        );
+    }
+}
+
+
+
+How to do condtional rending in react?
+-------------------------------------------
+
+what if u wnat to ui according to some condtion based on value passed from App component
+
+
+function App() {
+  return (
+    <div className="App">
+    
+      <Login loginStatus={false/true}/>
+
+    </div>
+  );
+}
+
+
+create a compoent with the name called Login and check is working
+-----------------------------------------------------------
+
+export default First;
+
+import React, { Component } from 'react';
+
+class Login extends Component {
+    constructor(props){
+        super(props)
+
+        this.state={
+            isLoggedInUser:props.loginStatus
+        }
+    }
+    render() {
+        let message
+         if(this.state.isLoggedInUser){
+            message=<div>welcome logged in user</div>
+         }else{
+            message=<div>U are  not logged in user</div>
+         }
+        return message
+    }
+}
+
+export default Login;
+
+
+With destructing concept:
+------------------------
+import React, { Component } from 'react';
+
+class Login extends Component {
+    constructor(props){
+        super(props)
+
+         const {loginStatus, username, password}=props;
+        this.state={
+            isLoggedInUser:loginStatus,
+            username:username,
+            password: password
+        }
+    }
+    render() {
+        let message
+         if(this.state.isLoggedInUser){
+            message=<div>welcome logged in user</div>
+         }else{
+            message=<div>U are  not logged in user</div>
+         }
+        return message
+    }
+}
+
+export default Login;
+
+
+how to display a static list of json object ?
+-----------------------------------------------
+import React from 'react';
+
+function Lists(props) {
+    const emps=[{id:1,name:"raj",salary:65656},
+    {id:2,name:"seema",salary:55656},
+    {id:3,name:"ekta",salary:60656}
+    ]
+    const empList=emps.map(emp=><li>{emp.id},{emp.name},{emp.salary}</li>)
+    return (
+        <div>
+            {empList}
+        </div>
+    );
+}
+
+export default Lists;
+
+
+how to refactor it so that it can delegate job of print one object to another component ie List
+----------------------------------------------------------------------------------------------
+
+import React from 'react';
+import List from './List';
+
+function Lists(props) {
+    const emps=[{id:1,name:"raj",salary:65656},
+    {id:2,name:"seema",salary:55656},
+    {id:3,name:"ekta",salary:60656}
+    ]
+
+    return (
+        <div>
+            {emps.map(emp=><List key={emp.id} emp={emp}/>)}
+        </div>
+    );
+}
+
+export default Lists;
+
+
+we can invoke one component from another and in this process we can alos pass: props
+-------------------------------------------------------------
+in this case we have also done destructuring
+
+import React from 'react';
+
+function List({emp}) {
+    return (
+        <div>
+            <li>{emp.id},{emp.name},{emp.salary}</li>
+        </div>
+    );
+}
+
+export default List;
+
+
+
+
+
+
+
+                        <thead>
+                           <tr>
+                               <th> Employee id</th>
+                               <th> Employee Name</th>
+                               <th> Employee Salary</th>
+                           </tr>
+                       </thead>
+                       <tbody>
+                           
+                       </tbody>
+                   </table>
+
+
+
+
+
+
+
+
+
+if u get time : for NoSQL
+	https://www.youtube.com/watch?v=qI_g07C_Q5I&t=1s
+
+if u want to learn something more in easy language
+https://www.youtube.com/c/Techsithtube/playlists
+
+
+
+
+
+
+
+
+
+
+
+node.exe .\<filename>.ts
+https://stackoverflow.com/questions/56199111/visual-studio-code-cmd-error-cannot-be-loaded-because-running-scripts-is-disabl/67420296#67420296
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
